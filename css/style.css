@@ -1,0 +1,1236 @@
+
+/* =========================================================
+   01. GOOGLE FONTS
+========================================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+
+
+/* =========================================================
+   02. ROOT VARIABLES
+========================================================= */
+
+:root {
+    /* Brand Colors */
+    --wine: #54151f;
+    --wine-dark: #351017;
+    --red: #7d2633;
+    --red-soft: #f7eeee;
+
+    /* Gold Colors */
+    --gold: #b38a45;
+    --gold-light: #e8d6ad;
+
+    /* Background Colors */
+    --cream: #faf7f2;
+    --paper: #fffdfb;
+
+    /* Text Colors */
+    --ink: #30272a;
+    --muted: #887d7d;
+
+    /* Borders and Shadows */
+    --line: #eee5e0;
+    --shadow: 0 16px 42px rgba(54, 20, 26, 0.08);
+}
+
+
+/* =========================================================
+   03. GLOBAL RESET AND DEFAULT STYLES
+========================================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: 'DM Sans', Arial, sans-serif;
+    color: var(--ink);
+    background: var(--cream);
+}
+
+button,
+input {
+    font: inherit;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+
+/* =========================================================
+   04. REUSABLE TEXT STYLES
+========================================================= */
+
+.eyebrow {
+    margin: 0 0 10px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+}
+
+.gold-text {
+    color: var(--gold);
+}
+
+.muted {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+
+/* =========================================================
+   05. LOGIN PAGE
+========================================================= */
+
+/* Main Login Background */
+
+.login-page {
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: 34px;
+    background: #eee6df;
+}
+
+
+/* Login Container */
+
+.login-shell {
+    width: min(1050px, 100%);
+    min-height: 650px;
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    background: var(--paper);
+    box-shadow: 0 24px 70px rgba(45, 15, 20, 0.17);
+}
+
+
+/* Login Image Section */
+
+.login-visual {
+    position: relative;
+    min-height: 650px;
+    display: flex;
+    align-items: flex-end;
+    padding: 58px;
+    overflow: hidden;
+
+    color: white;
+    background: #49151d url("../images/photo-background.jpg") center / cover no-repeat;
+}
+
+
+/* Image Overlay */
+
+.visual-shade {
+    position: absolute;
+    inset: 0;
+    background: rgba(48, 12, 19, 0.58);
+}
+
+
+/* Text on Image */
+
+.visual-copy,
+.photo-credit {
+    position: relative;
+    z-index: 1;
+}
+
+.visual-copy h1 {
+    margin: 0;
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(48px, 6vw, 76px);
+    line-height: 0.98;
+    letter-spacing: 3px;
+}
+
+.visual-copy h1 span {
+    color: #e4c78f;
+    font-size: 0.8em;
+    letter-spacing: 8px;
+}
+
+.visual-caption {
+    margin-top: 22px;
+    color: #f1e6e1;
+    font-size: 14px;
+    letter-spacing: 0.4px;
+}
+
+
+/* Photo Credit */
+
+.photo-credit {
+    position: absolute;
+    bottom: 14px;
+    left: 58px;
+    color: #e9dddd;
+    font-size: 10px;
+}
+
+
+/* Login Form Section */
+
+.login-panel {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 55px clamp(28px, 5vw, 65px) 30px;
+}
+
+
+/* Brand Logo */
+
+.brand-mark {
+    width: 48px;
+    height: 48px;
+    display: grid;
+    place-items: center;
+    margin-bottom: 30px;
+
+    border: 1px solid var(--gold);
+
+    color: var(--gold);
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+}
+
+
+/* Login Heading */
+
+.login-panel h2 {
+    margin: 0;
+    color: var(--wine-dark);
+    font: 600 32px 'Playfair Display', Georgia, serif;
+}
+
+.login-panel > .muted {
+    margin: 8px 0 27px;
+}
+
+
+/* Login Form Labels */
+
+#login-form label {
+    display: block;
+    margin: 17px 0 8px;
+
+    color: #4b3c3e;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+
+/* Login Inputs */
+
+#login-form input {
+    width: 100%;
+    height: 48px;
+    padding: 0 14px;
+
+    border: 1px solid #e7deda;
+    outline: none;
+
+    color: var(--ink);
+    background: #fff;
+}
+
+#login-form input:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(179, 138, 69, 0.12);
+}
+
+
+/* Password Input */
+
+.password-wrap {
+    position: relative;
+}
+
+.password-wrap input {
+    padding-right: 60px !important;
+}
+
+.show-password {
+    position: absolute;
+    top: 50%;
+    right: 10px;
+    transform: translateY(-50%);
+
+    border: 0;
+    background: none;
+
+    color: var(--gold);
+    font-size: 11px;
+    font-weight: 700;
+
+    cursor: pointer;
+}
+
+
+/* Validation Messages */
+
+.field-error {
+    display: block;
+    min-height: 14px;
+    margin-top: 4px;
+
+    color: #b42332;
+    font-size: 10px;
+}
+
+.form-message {
+    min-height: 18px;
+    margin: 7px 0;
+
+    color: #a32635;
+    font-size: 12px;
+}
+
+
+/* Login Buttons */
+
+.btn {
+    border: 0;
+    cursor: pointer;
+}
+
+.btn-primary {
+    color: #fff;
+    background: var(--wine);
+}
+
+.btn-primary:hover {
+    background: var(--wine-dark);
+}
+
+.login-button {
+    width: 100%;
+    height: 49px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 18px;
+
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+.login-button span {
+    color: var(--gold-light);
+    font-size: 20px;
+}
+
+
+/* Demo Account Information */
+
+.demo-box {
+    margin-top: 24px;
+    padding: 15px 17px;
+
+    background: #faf5ef;
+    border-left: 2px solid var(--gold);
+}
+
+.demo-heading {
+    margin-bottom: 8px;
+
+    color: var(--gold);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.6px;
+}
+
+.demo-box p {
+    display: inline-block;
+    margin: 3px 12px 3px 0;
+
+    color: #74676a;
+    font-size: 10px;
+}
+
+.demo-box b {
+    color: var(--wine);
+}
+
+
+/* Login Footer */
+
+.login-foot {
+    margin: 22px 0 0;
+
+    color: #a49a97;
+    font-size: 9px;
+    text-align: center;
+}
+
+
+/* =========================================================
+   06. DASHBOARD GENERAL LAYOUT
+========================================================= */
+
+.dashboard-page {
+    min-height: 100vh;
+    background: #f8f5f1;
+}
+
+.dashboard-layout {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 248px minmax(0, 1fr);
+}
+
+.main-content {
+    min-width: 0;
+}
+
+
+/* =========================================================
+   07. SIDEBAR
+========================================================= */
+
+.sidebar {
+    position: sticky;
+    top: 0;
+
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    padding: 28px 18px 20px;
+
+    color: #f7ece9;
+    background: var(--wine-dark);
+}
+
+
+/* Sidebar Brand */
+
+.sidebar-brand {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 0 10px 30px;
+
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.brand-mark.small {
+    width: 39px;
+    height: 39px;
+    flex: 0 0 auto;
+
+    margin: 0;
+
+    border-color: #b89559;
+
+    color: #e1c48e;
+    font-size: 16px;
+}
+
+.sidebar-brand b {
+    display: block;
+
+    font: 600 16px 'Playfair Display', Georgia, serif;
+    letter-spacing: 2px;
+}
+
+.sidebar-brand small {
+    display: block;
+    margin-top: 3px;
+
+    color: #c5a9a4;
+    font-size: 8px;
+    letter-spacing: 2px;
+}
+
+
+/* Sidebar Section Label */
+
+.sidebar-section-label {
+    margin: 30px 10px 12px;
+
+    color: #a98b86;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.8px;
+}
+
+
+/* Sidebar Navigation */
+
+.side-nav {
+    display: grid;
+    gap: 5px;
+}
+
+.nav-link {
+    min-height: 43px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 11px;
+
+    color: #d8c6c3;
+    font-size: 11px;
+
+    transition: 0.2s;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: white;
+    background: #702632;
+}
+
+.nav-link.active {
+    border-left: 2px solid #d5b16e;
+}
+
+.nav-icon {
+    width: 19px;
+
+    color: #d4b577;
+    font-size: 16px;
+    text-align: center;
+}
+
+
+/* Sidebar Bottom Section */
+
+.sidebar-bottom {
+    margin-top: auto;
+}
+
+
+/* Help Information */
+
+.sidebar-help {
+    margin: 15px 3px 18px;
+    padding: 17px;
+
+    background: #4b1b23;
+    border: 1px solid rgba(211, 177, 110, 0.2);
+}
+
+.sidebar-help span {
+    color: #d6b36f;
+    font-size: 18px;
+}
+
+.sidebar-help b {
+    display: block;
+    margin: 8px 0 5px;
+
+    font: 500 16px 'Playfair Display', Georgia, serif;
+    line-height: 1.3;
+}
+
+.sidebar-help small {
+    color: #c7aaa5;
+    font-size: 10px;
+}
+
+
+/* Logout Button */
+
+.logout-button {
+    width: 100%;
+    height: 42px;
+    padding: 0 12px;
+
+    border: 1px solid rgba(255, 255, 255, 0.15);
+
+    color: #eadbd8;
+    background: transparent;
+    font-size: 11px;
+    text-align: left;
+
+    cursor: pointer;
+}
+
+.logout-button span {
+    margin-right: 9px;
+
+    color: #d8b878;
+    font-size: 16px;
+}
+
+
+/* =========================================================
+   08. DASHBOARD TOPBAR
+========================================================= */
+
+.topbar {
+    height: 76px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 4.2%;
+
+    background: #fffdfb;
+    border-bottom: 1px solid var(--line);
+}
+
+
+/* Mobile Brand */
+
+.topbar-brand {
+    display: none;
+
+    color: var(--wine);
+    font: 600 15px 'Playfair Display', Georgia, serif;
+    letter-spacing: 2px;
+}
+
+.topbar-brand span {
+    color: var(--gold);
+}
+
+
+/* User Information */
+
+.topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+
+.topbar-date {
+    margin-right: 14px;
+
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.topbar-avatar {
+    width: 36px;
+    height: 36px;
+    display: grid;
+    place-items: center;
+
+    border-radius: 50%;
+
+    color: var(--wine);
+    background: #f0e4d5;
+    font: 600 12px 'Playfair Display', serif;
+}
+
+.topbar-user b,
+.topbar-user small {
+    display: block;
+}
+
+.topbar-user b {
+    font-size: 11px;
+}
+
+.topbar-user small {
+    margin-top: 3px;
+
+    color: var(--muted);
+    font-size: 9px;
+}
+
+
+/* Mobile Menu Button */
+
+.mobile-menu {
+    display: none;
+
+    border: 0;
+
+    color: var(--wine);
+    background: none;
+    font-size: 22px;
+
+    cursor: pointer;
+}
+
+
+/* =========================================================
+   09. DASHBOARD PAGE CONTENT
+========================================================= */
+
+.page-content {
+    max-width: 1500px;
+    margin: 0 auto;
+    padding: 37px 4.2% 22px;
+}
+
+
+/* Page Heading */
+
+.page-heading {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 24px;
+}
+
+.page-heading h1 {
+    margin: 0;
+
+    color: var(--wine-dark);
+    font: 600 32px 'Playfair Display', Georgia, serif;
+}
+
+.page-heading .muted {
+    margin: 7px 0 0;
+}
+
+.heading-note {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+
+    color: #a48a62;
+    font-size: 9px;
+    letter-spacing: 1.7px;
+}
+
+.heading-sparkle {
+    color: var(--gold);
+    font-size: 20px;
+}
+
+
+/* =========================================================
+   10. WELCOME BANNER
+========================================================= */
+
+.welcome-banner {
+    position: relative;
+
+    min-height: 165px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 30px 38px;
+    overflow: hidden;
+
+    color: white;
+    background: var(--wine);
+}
+
+.welcome-banner .eyebrow {
+    color: #d9bc84;
+    font-size: 9px;
+}
+
+.welcome-banner h2 {
+    margin: 0;
+
+    font: 500 27px 'Playfair Display', Georgia, serif;
+}
+
+.welcome-banner h2 span {
+    color: #e4c98f;
+}
+
+.welcome-banner p:last-child {
+    margin: 9px 0 0;
+
+    color: #e4d2d0;
+    font-size: 11px;
+}
+
+
+/* Decorative Banner Seal */
+
+.banner-seal {
+    width: 92px;
+    height: 92px;
+    display: grid;
+    place-items: center;
+    margin-right: 12px;
+
+    border: 1px solid rgba(222, 192, 133, 0.55);
+    border-radius: 50%;
+    outline: 1px solid rgba(222, 192, 133, 0.25);
+    outline-offset: 6px;
+
+    color: #e0c28a;
+    font: 500 31px 'Playfair Display', Georgia, serif;
+}
+
+
+/* =========================================================
+   11. SECTION HEADINGS
+========================================================= */
+
+.section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 30px 0 15px;
+}
+
+.section-heading h2,
+.card-heading h2 {
+    margin: 0;
+
+    color: #42282d;
+    font: 600 19px 'Playfair Display', Georgia, serif;
+}
+
+.section-heading .muted,
+.card-heading .muted {
+    margin: 4px 0 0;
+    font-size: 10px;
+}
+
+
+/* Date Chip */
+
+.date-chip {
+    padding: 7px 11px;
+
+    color: #7d5a2a;
+    background: #f3eadb;
+    font-size: 9px;
+}
+
+.date-chip:first-letter {
+    color: #78916b;
+}
+
+
+/* =========================================================
+   12. STATISTICS CARDS
+========================================================= */
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.stat-card {
+    min-height: 137px;
+    padding: 17px 18px;
+
+    background: var(--paper);
+    border: 1px solid var(--line);
+    box-shadow: 0 4px 15px rgba(54, 20, 26, 0.025);
+}
+
+
+/* Statistics Card Top */
+
+.stat-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 5px;
+}
+
+.stat-symbol {
+    width: 30px;
+    height: 30px;
+    display: grid;
+    place-items: center;
+
+    color: var(--gold);
+    background: #f6efe4;
+    font-size: 15px;
+}
+
+.stat-trend {
+    color: #738b68;
+    font-size: 9px;
+    text-align: right;
+}
+
+
+/* Statistics Text */
+
+.stat-label {
+    margin: 13px 0 3px;
+
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.stat-value {
+    margin: 0;
+
+    color: var(--wine-dark);
+    font: 600 23px 'Playfair Display', Georgia, serif;
+}
+
+
+/* =========================================================
+   13. LOWER DASHBOARD CONTENT
+========================================================= */
+
+.lower-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 18px;
+}
+
+
+/* Content Cards */
+
+.content-card {
+    padding: 21px 22px;
+
+    background: var(--paper);
+    border: 1px solid var(--line);
+}
+
+
+/* Card Heading */
+
+.card-heading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 14px;
+}
+
+.card-heading h2 {
+    font-size: 17px;
+}
+
+.card-more {
+    color: #ad9d97;
+    letter-spacing: 2px;
+}
+
+
+/* =========================================================
+   14. TASK LIST
+========================================================= */
+
+.task-row,
+.activity-row {
+    min-height: 57px;
+    display: flex;
+    align-items: center;
+    gap: 11px;
+
+    border-top: 1px solid #f1ebe7;
+}
+
+
+/* Task Checkbox */
+
+.task-check {
+    width: 22px;
+    height: 22px;
+    flex: 0 0 auto;
+    display: grid;
+    place-items: center;
+
+    border: 1px solid #e5d8c6;
+
+    color: var(--gold);
+    font-size: 11px;
+}
+
+
+/* Task and Activity Text */
+
+.task-copy,
+.activity-copy {
+    min-width: 0;
+    flex: 1;
+}
+
+.task-copy b,
+.activity-copy b {
+    display: block;
+    overflow: hidden;
+
+    color: #514447;
+    font-size: 10px;
+    font-weight: 600;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.task-copy small,
+.activity-copy small {
+    display: block;
+    margin-top: 5px;
+
+    color: #9b8f8d;
+    font-size: 9px;
+}
+
+
+/* Task Status */
+
+.status {
+    padding: 5px 7px;
+
+    color: #87642d;
+    background: #f7f0e4;
+    font-size: 8px;
+    white-space: nowrap;
+}
+
+
+/* =========================================================
+   15. RECENT ACTIVITY
+========================================================= */
+
+.activity-dot {
+    width: 8px;
+    height: 8px;
+    flex: 0 0 auto;
+    margin: 0 6px;
+
+    border-radius: 50%;
+
+    background: #c2a064;
+    box-shadow: 0 0 0 4px #f5eee3;
+}
+
+.activity-row time {
+    color: #a79a96;
+    font-size: 9px;
+    white-space: nowrap;
+}
+
+
+/* =========================================================
+   16. DASHBOARD FOOTER
+========================================================= */
+
+.dashboard-footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 27px;
+    padding-top: 15px;
+
+    border-top: 1px solid #eae1dc;
+
+    color: #a99d98;
+    font-size: 9px;
+}
+
+.dashboard-footer span {
+    color: #b08b50;
+    font-style: italic;
+}
+
+
+/* =========================================================
+   17. TABLET AND SMALL LAPTOP RESPONSIVENESS
+========================================================= */
+
+@media (max-width: 1100px) {
+
+    .dashboard-layout {
+        grid-template-columns: 220px minmax(0, 1fr);
+    }
+
+    .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .topbar-date {
+        display: none;
+    }
+
+}
+
+
+/* =========================================================
+   18. MOBILE RESPONSIVENESS
+========================================================= */
+
+@media (max-width: 760px) {
+
+    /* Login Page */
+
+    .login-page {
+        padding: 0;
+        background: var(--paper);
+    }
+
+    .login-shell {
+        min-height: 100vh;
+        grid-template-columns: 1fr;
+    }
+
+    .login-visual {
+        min-height: 230px;
+        padding: 30px;
+        background-position: center 45%;
+    }
+
+    .visual-copy h1 {
+        font-size: 43px;
+    }
+
+    .visual-caption {
+        margin-top: 10px;
+        font-size: 11px;
+    }
+
+    .photo-credit {
+        left: 30px;
+        bottom: 8px;
+    }
+
+    .login-panel {
+        padding: 34px 28px;
+    }
+
+    .brand-mark {
+        margin-bottom: 19px;
+    }
+
+
+    /* Dashboard Layout */
+
+    .dashboard-layout {
+        display: block;
+    }
+
+    .sidebar {
+        position: fixed;
+        z-index: 10;
+        left: -260px;
+
+        width: 248px;
+
+        box-shadow: 12px 0 35px rgba(0, 0, 0, 0.2);
+        transition: left 0.22s ease;
+    }
+
+    .sidebar.sidebar-open {
+        left: 0;
+    }
+
+
+    /* Mobile Topbar */
+
+    .topbar {
+        height: 65px;
+        padding: 0 18px;
+    }
+
+    .mobile-menu {
+        display: block;
+    }
+
+    .topbar-brand {
+        display: block;
+        margin-right: auto;
+        margin-left: 12px;
+        font-size: 13px;
+    }
+
+    .topbar-user {
+        display: none;
+    }
+
+
+    /* Mobile Page Content */
+
+    .page-content {
+        padding: 27px 18px 20px;
+    }
+
+    .page-heading h1 {
+        font-size: 27px;
+    }
+
+    .heading-note {
+        display: none;
+    }
+
+
+    /* Mobile Welcome Banner */
+
+    .welcome-banner {
+        min-height: 145px;
+        padding: 24px 22px;
+    }
+
+    .welcome-banner h2 {
+        font-size: 22px;
+    }
+
+    .banner-seal {
+        width: 62px;
+        height: 62px;
+        margin-right: 4px;
+
+        font-size: 22px;
+    }
+
+
+    /* Mobile Dashboard Cards */
+
+    .lower-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+
+/* =========================================================
+   19. SMALL MOBILE DEVICES
+========================================================= */
+
+@media (max-width: 430px) {
+
+    .stats-grid {
+        gap: 9px;
+    }
+
+    .stat-card {
+        min-height: 125px;
+        padding: 13px;
+    }
+
+    .stat-value {
+        font-size: 20px;
+    }
+
+    .stat-trend {
+        font-size: 8px;
+    }
+
+    .section-heading {
+        align-items: flex-start;
+    }
+
+    .date-chip {
+        font-size: 8px;
+    }
+
+    .content-card {
+        padding: 17px 14px;
+    }
+
+    .task-copy b,
+    .activity-copy b {
+        font-size: 9px;
+    }
+
+    .status {
+        font-size: 7px;
+    }
+
+    .dashboard-footer {
+        flex-direction: column;
+    }
+
+}
